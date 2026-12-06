@@ -22,7 +22,7 @@ const BREAKDOWNS = [
 
 // Scan stats for one short link. Bots and link previews are counted apart.
 export default function Stats({ slug, onClose }) {
-  const [days, setDays] = useState(30)
+  const [days, setDays] = useState(3650)
   const [s, setS] = useState(null)
   const [err, setErr] = useState(null)
   const ref = useRef()
