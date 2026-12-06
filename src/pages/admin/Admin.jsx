@@ -15,7 +15,7 @@ const TABS = [
   ['qr', 'qr üretici'],
 ]
 
-// /admin: add, edit and delete events and announcements. Cloudflare Access
+// /the-grand-mythical-toad: add, edit and delete events and announcements. Cloudflare Access
 // guards this page and /api/admin; the worker checks the login on every write.
 
 const todayTR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })
