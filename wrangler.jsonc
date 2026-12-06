@@ -1,12 +1,13 @@
 {
   // Static files from dist/, plus worker/index.js for /api/* only.
   // Previews (the dev branch) don't inherit bindings or vars from the top
-  // level, so they are repeated here. They point at the same real data, so
-  // previews get no admin: no ADMIN var (the worker 404s /api/admin) and no
+  // level, so they are repeated here. DB is a separate dev database; the go
+  // data (GO_DB, LINKS) is the real one, so previews get no admin: no ADMIN var (the worker 404s /api/admin) and no
   // Access vars.
   "previews": {
     "d1_databases": [
-      { "binding": "DB", "database_name": "grusiber", "database_id": "7f16c9a5-4ec9-4dc3-80ec-8eea86f237f6", "migrations_dir": "migrations" },
+      // its own events/announcements database with made-up rows (scripts/seed-dev.sql)
+      { "binding": "DB", "database_name": "grusiber-dev", "database_id": "122e1874-c88f-4a20-b01b-02de5169ab32", "migrations_dir": "migrations" },
       { "binding": "GO_DB", "database_name": "grusiber-go-db", "database_id": "c800452e-67d7-4903-b862-aa040f397b06", "migrations_dir": "migrations-go" }
     ],
     "kv_namespaces": [{ "binding": "LINKS", "id": "458dc7ac669549b789c069c503b94275" }]
