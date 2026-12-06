@@ -12,6 +12,11 @@ import './index.css'
 // Set in .env.production on the prod branch while the site isn't live yet.
 const MAINTENANCE = import.meta.env.VITE_MAINTENANCE === 'true'
 
+// The admin page only exists on the real site and on a local dev server, not on
+// the dev preview (its API is switched off there too, see wrangler.jsonc).
+const ADMIN_HOSTS = ['grusiber.com', 'www.grusiber.com', 'localhost', '127.0.0.1']
+const ADMIN = ADMIN_HOSTS.includes(window.location.hostname)
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
@@ -25,7 +30,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="/about" element={<About />} />
           <Route path="/duyurular" element={<Announcements />} />
           <Route path="/takvim" element={<Calendar />} />
-          <Route path="/the-grand-mythical-toad" element={<Admin />} />
+          {ADMIN && <Route path="/the-grand-mythical-toad" element={<Admin />} />}
           <Route path="/maintenance" element={<Maintenance />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

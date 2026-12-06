@@ -25,7 +25,8 @@ export default {
       if (request.method === 'GET' && path === '/api/threats') return await handleThreats(request, env, ctx)
       if (request.method === 'GET' && path === '/api/announcements') return json(await listAnnouncements(env), 200, PUBLIC_CACHE)
 
-      if (path === '/api/admin' || path.startsWith('/api/admin/')) {
+      // ADMIN is only set for prod (and local dev); dev previews get no admin at all
+      if ((path === '/api/admin' || path.startsWith('/api/admin/')) && env.ADMIN === 'on') {
         const who = await authenticate(request, env)
         if (!who) return fail(401, 'giriş gerekli')
         if (request.method !== 'GET' && !isLocalDev(request, env) && !sameOrigin(request, url)) return fail(403, 'izin yok')
