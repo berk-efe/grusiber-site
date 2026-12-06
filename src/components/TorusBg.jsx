@@ -6,6 +6,7 @@ const R1 = 1 // tube radius
 const R2 = 2 // distance from the torus center to the tube center
 const K2 = 5 // distance from the viewer
 const FPS = 30
+const CENTER_X = 0.6 // horizontal center as a share of the width: a little right of the middle
 
 // A spinning ASCII torus drawn as text on a canvas, behind the page.
 export default function TorusBg() {
@@ -56,7 +57,7 @@ export default function TorusBg() {
           const x = cx * (cB * cp + sA * sB * sp) - cy * cA * sB
           const y = cx * (sB * cp - sA * cB * sp) + cy * cA * cB
           const ooz = 1 / (K2 + cA * cx * sp + cy * sA)
-          const xp = Math.floor(cols / 2 + k1x * ooz * x)
+          const xp = Math.floor(cols * CENTER_X + k1x * ooz * x)
           const yp = Math.floor(rows / 2 - k1y * ooz * y)
           if (xp < 0 || xp >= cols || yp < 0 || yp >= rows) continue
           const L = cp * ct * sB - cA * ct * sp - sA * st + cB * (cA * st - ct * sA * sp)
