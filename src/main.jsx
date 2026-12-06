@@ -25,7 +25,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="/about" element={<About />} />
           <Route path="/duyurular" element={<Announcements />} />
           <Route path="/takvim" element={<Calendar />} />
-          <Route path="/admin" element={<Admin />} />
+          <Route path="/the-grand-mythical-toad" element={<Admin />} />
           <Route path="/maintenance" element={<Maintenance />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

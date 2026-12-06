@@ -39,11 +39,11 @@
     }
   ],
   // go.grusiber.com data: the go worker redirects from LINKS and logs scans
-  // into grusiber-go-db; this site's /admin manages both.
+  // into grusiber-go-db; this site's admin page manages both.
   "kv_namespaces": [{ "binding": "LINKS", "id": "458dc7ac669549b789c069c503b94275" }],
   "vars": {
     // Cloudflare Access: team domain (xxx.cloudflareaccess.com) and the
-    // Application Audience (AUD) tag of the /admin application.
+    // Application Audience (AUD) tag of the admin Access application.
     "ACCESS_TEAM_DOMAIN": "berk-efe.cloudflareaccess.com",
     "ACCESS_AUD": "796860692d12fbf50e209a4b7146b363a12d80c59bdce85aca4574f911f2eb31"
   }

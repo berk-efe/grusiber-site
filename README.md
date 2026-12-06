@@ -20,7 +20,7 @@ static file and never runs the worker (`run_worker_first` in `wrangler.jsonc`).
 - `GET /api/events`, `GET /api/announcements`: public.
 - `/api/admin/*`: add, edit, delete. Needs a Cloudflare Access login; the worker checks the
   Access JWT against `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD`.
-- `/admin`: the editor page. Not linked from the site.
+- `/the-grand-mythical-toad`: the editor page. Not linked from the site.
 - `/api/admin/go/*` (`worker/go.js`): go.grusiber.com short links, QR designer, static QR
   library and scan stats. The worker binds the go worker's KV (`LINKS`) and D1 (`GO_DB`,
   schema in `migrations-go/`); the go worker itself only redirects and logs scans.
@@ -40,7 +40,7 @@ One-time setup on Cloudflare:
 
 1. `npx wrangler d1 create grusiber`, put the printed `database_id` in `wrangler.jsonc`.
 2. `npm run db:migrate` to create the tables in the real database.
-3. Zero Trust → Access → Applications: a self-hosted app for `grusiber.com/admin` and
+3. Zero Trust → Access → Applications: a self-hosted app for `grusiber.com/the-grand-mythical-toad` and
    `grusiber.com/api/admin` with a policy listing the allowed emails. Put the team domain and
    the app's AUD tag in `wrangler.jsonc` under `vars`.
 
